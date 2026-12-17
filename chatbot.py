@@ -15,7 +15,7 @@ while True:
         model="llama3.2",
         messages=messages,
         stream=True,
-        options={"temperature": 0.7},
+        options={"temperature": 0.1},
     )
 
     answer = ""

@@ -1,0 +1,29 @@
+from ollama import chat
+
+messages = [
+    {"role": "system", "content": "You are a patient teacher. Keep answers short."}
+]
+
+while True:
+    question = input("\nYou: ")
+    if question.lower() == "exit":
+        break
+
+    messages.append({"role": "user", "content": question})
+
+    stream = chat(
+        model="llama3.2",
+        messages=messages,
+        stream=True,
+        options={"temperature": 0.7},
+    )
+
+    answer = ""
+    print("AI: ", end="")
+    for chunk in stream:
+        piece = chunk.message.content
+        print(piece, end="", flush=True)
+        answer += piece
+    print()
+
+    messages.append({"role": "assistant", "content": answer})

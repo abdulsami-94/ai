@@ -1,5 +1,6 @@
 import chromadb
 from ollama import embed
+from ollama import chat
 
 documents = [
     "To reset your password, click 'Forgot password' on the login page.",
@@ -23,12 +24,30 @@ collection.add(
 
 # Search
 while True:
-    question = input("\nSearch: ")
+    question = input("\nAsk: ")
     if question.lower() == "exit":
         break
 
     q_vector = embed(model="nomic-embed-text", input=question).embeddings[0]
-    results = collection.query(query_embeddings=[q_vector], n_results=2)
+    results = collection.query(query_embeddings=[q_vector], n_results=3)
+    context = "\n".join(results["documents"][0])
 
-    for text, dist in zip(results["documents"][0], results["distances"][0]):
-        print(f"  {dist:.3f}  {text}")
+    prompt = f"""Answer the question using ONLY the content below.
+    If the answer is not in the context, say "I dont know."
+
+    Context:
+    {context}
+
+    Questions: {question}"""
+
+    stream = chat(
+        model="llama3.2",
+        messages=[{"role": "user", "content": prompt}],
+        stream=True,
+        options={"temperature": 0},
+    )
+
+    print("AI: ", end="")
+    for chunk in stream:
+        print(chunk.message.content, end="", flush=True)
+    print()

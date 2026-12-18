@@ -1,7 +1,10 @@
 from ollama import chat
 
 messages = [
-    {"role": "system", "content": "You are a patient teacher. Keep answers short."}
+    {
+        "role": "system", 
+        "content": "You are a patient teacher. Keep answers short."
+    }
 ]
 
 while True:
@@ -9,7 +12,8 @@ while True:
     if question.lower() == "exit":
         break
 
-    messages.append({"role": "user", "content": question})
+    messages.append({"role": "user", 
+                     "content": question})
 
     stream = chat(
         model="llama3.2",
@@ -26,4 +30,5 @@ while True:
         answer += piece
     print()
 
-    messages.append({"role": "assistant", "content": answer})
+    messages.append({"role": "assistant", 
+                     "content": answer})

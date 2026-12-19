@@ -1,5 +1,6 @@
 from ollama import chat
 
+# system prompting
 messages = [
     {
         "role": "system", 
@@ -18,8 +19,8 @@ while True:
     stream = chat(
         model="llama3.2",
         messages=messages,
-        stream=True,
-        options={"temperature": 0.1},
+        stream=True, # prints the replay piece by piece, , not waiting for all at once to prinr 
+        options={"temperature": 0.1}, # temperature - controlling randomness
     )
 
     answer = ""

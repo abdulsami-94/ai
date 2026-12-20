@@ -1,12 +1,7 @@
 from ollama import chat
 
 # system prompt
-req = [
-    {
-        "role": "system",
-        "content": "You are a teacher. Keep answers short"
-    }
-]
+req = [{ "role": "system", "content": "You are a teacher. Keep answers short" }]
 
 T_in = 0
 T_out = 0
@@ -46,6 +41,9 @@ while True:
 
     print(f"[this turn: in={In}, out={Out} | "
           f"total: in={T_in}, out={T_out}]")
+
+    if In > 3500:
+        print("[warning: nearing context limit]")
     
     req.append({"role": "assistant", "content": answer})  # appends the answer to the history 
 

@@ -11,3 +11,4 @@ response = chat(
 print(response.message.content)
 print("\nTokens in the prompts:", response.prompt_eval_count)
 print("Tokens in the answer:", response.eval_count)
+

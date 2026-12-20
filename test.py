@@ -8,6 +8,9 @@ req = [
     }
 ]
 
+T_in = 0
+T_out = 0
+
 # keeps the ai running
 while True:
     question = input("\nYou: ")
@@ -31,14 +34,18 @@ while True:
         piece = chunk.message.content   # pull only the message for the asnwer(object)
         print(piece, end="", flush=True)    # print the piece right away and flush to print immediatly
         answer += piece     # adds the piece to to the answer like appending
+
+        if chunk.done:
+            In = chunk.prompt_eval_count
+            Out = chunk.eval_count
+
     print()     # empty line
 
-    req.append(     # appends the answer to the history
-        {
-            "role": "assistant",
-            "content": answer
-        }
-    ) 
+    T_in += In
+    T_out += Out
 
-print("\nIn:", req.prompt_eval_count)
-print("\nOut:", req.eval_count)
+    print(f"[this turn: in={In}, out={Out} | "
+          f"total: in={T_in}, out={T_out}]")
+    
+    req.append({"role": "assistant", "content": answer})  # appends the answer to the history 
+
